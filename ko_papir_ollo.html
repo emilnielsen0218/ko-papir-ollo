@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ko papir ollo</title>
+  <style>
+    body {
+      background-color: #d9d9d9;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      margin: 5px;
+      cursor: pointer;
+      background-color: #fff;
+      border: 2px solid #999;
+      border-radius: 8px;
+    }
+
+    button:hover {
+      background-color: #eee;
+    }
+
+    #szamlalo {
+      font-size: 18px;
+      margin: 20px 0;
+      color: #333;
+    }
+
+    #gep-valasztas {
+      font-size: 60px;
+      margin: 15px 0;
+      min-height: 70px;
+    }
+
+    #eredmeny-doboz {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 12px 30px;
+      border: 2px solid #999;
+      border-radius: 10px;
+      background-color: #fff;
+      font-size: 20px;
+      font-weight: bold;
+      min-width: 200px;
+    }
+
+    #eredmeny-doboz.nyert {
+      color: green;
+      border-color: green;
+      background-color: #efffef;
+    }
+
+    #eredmeny-doboz.veszett {
+      color: red;
+      border-color: red;
+      background-color: #ffefef;
+    }
+
+    #eredmeny-doboz.dontetlen {
+      color: orange;
+      border-color: orange;
+      background-color: #fffbef;
+    }
+
+    #reset-btn {
+      margin-top: 20px;
+      background-color: #ddd;
+      font-size: 15px;
+      padding: 8px 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Ko Papir Ollo</h1>
+
+  <div id="szamlalo">
+    Gyozelem: <b id="wins">0</b> &nbsp;|&nbsp;
+    Dontetlen: <b id="draws">0</b> &nbsp;|&nbsp;
+    Vereseg: <b id="losses">0</b>
+  </div>
+
+  <button onclick="jatszom('ko')">🪨 Ko</button>
+  <button onclick="jatszom('papir')">📄 Papir</button>
+  <button onclick="jatszom('ollo')">✂️ Ollo</button>
+
+  <p>A gep valasztasa:</p>
+  <div id="gep-valasztas"></div>
+
+  <div id="eredmeny-doboz"></div>
+
+  <br>
+  <button id="reset-btn" onclick="reset()">Reset</button>
+
+  <script>
+    var kepek = { ko: '🪨', papir: '📄', ollo: '✂️' };
+    var wins = 0;
+    var draws = 0;
+    var losses = 0;
+
+    function jatszom(valasztas) {
+      var lehetosegek = ['ko', 'papir', 'ollo'];
+      var gep = lehetosegek[Math.floor(Math.random() * 3)];
+
+      document.getElementById("gep-valasztas").innerHTML = kepek[gep];
+
+      var doboz = document.getElementById("eredmeny-doboz");
+      doboz.className = "";
+
+      if (valasztas == gep) {
+        draws++;
+        doboz.innerHTML = "Dontetlen!";
+        doboz.className = "dontetlen";
+      } else if (valasztas == 'ko' && gep == 'ollo') {
+        wins++;
+        doboz.innerHTML = "Nyertel!";
+        doboz.className = "nyert";
+      } else if (valasztas == 'papir' && gep == 'ko') {
+        wins++;
+        doboz.innerHTML = "Nyertel!";
+        doboz.className = "nyert";
+      } else if (valasztas == 'ollo' && gep == 'papir') {
+        wins++;
+        doboz.innerHTML = "Nyertel!";
+        doboz.className = "nyert";
+      } else {
+        losses++;
+        doboz.innerHTML = "Vesztettel!";
+        doboz.className = "veszett";
+      }
+
+      document.getElementById("wins").innerHTML = wins;
+      document.getElementById("draws").innerHTML = draws;
+      document.getElementById("losses").innerHTML = losses;
+    }
+
+    function reset() {
+      wins = 0;
+      draws = 0;
+      losses = 0;
+      document.getElementById("wins").innerHTML = 0;
+      document.getElementById("draws").innerHTML = 0;
+      document.getElementById("losses").innerHTML = 0;
+      document.getElementById("gep-valasztas").innerHTML = "";
+      var doboz = document.getElementById("eredmeny-doboz");
+      doboz.innerHTML = "";
+      doboz.className = "";
+    }
+  </script>
+
+</body>
+</html>
